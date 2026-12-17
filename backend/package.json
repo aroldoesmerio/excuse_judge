@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "wrangler dev",
+    "dev:mock": "wrangler dev --var MOCK_MODE:true --port 8787",
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "test:watch": "vitest"
