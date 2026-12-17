@@ -17,6 +17,7 @@ Este documento define as diretrizes, decisões arquiteturais e regras de desenvo
 * **Dart:** `3.13.2`
 * **Gerenciador de Versão:** **FVM** (Flutter Version Management) é a ferramenta padrão de versionamento do SDK no projeto.
 * **Plataforma Principal:** **Flutter Web** é a plataforma foco neste momento (mantendo o código compatível com dispositivos móveis).
+* **Backend:** **TypeScript + Cloudflare Workers** em `backend/` (regras específicas em `.agents/rules/backend.md`).
 
 ---
 
@@ -47,18 +48,20 @@ Este documento define as diretrizes, decisões arquiteturais e regras de desenvo
 * **Sem dependências supérfluas:** Não adicionar novos pacotes no `pubspec.yaml` sem necessidade estrita e validação prévia.
 * **Sem frameworks de estado desnecessários:** Não introduzir Riverpod, Bloc, Provider, GetX ou Service Locator (GetIt, etc.) sem uma justificativa técnica concreta e aprovação explícita. O `ValueNotifier` atende o estágio atual do produto.
 * **Integridade das Camadas:** Não alterar `domain` ou `data` por conveniência exclusiva da camada de `presentation`. A separação de responsabilidades deve ser respeitada.
-* **Gemini como evolução planejada:** A integração com a API do Google Gemini faz parte do roadmap oficial para geração dos vereditos inteligentes, mas **não deve ser implementada agora**. A aplicação deve continuar operando com o `MockVerdictRepository` até a etapa correspondente.
+* **Integração Backend e Mock:** O backend em `backend/` já implementa `/judge` (com `MOCK_MODE` e Gemini). A integração HTTP no aplicativo Flutter deve preservar o `MockVerdictRepository` como opção funcional para desenvolvimento e testes sem custo.
+* **Custo Zero e Segredos:** Este projeto deve ter custo financeiro zero. Nunca habilite billing, contrate planos pagos, faça deploy/publicação sem autorização explícita, execute chamadas reais ao Gemini em testes automatizados, nem leia ou exponha conteúdo de arquivos de segredos (como `backend/.dev.vars`).
 
 ---
 
 ## 🧪 6. Validação
 
-Após qualquer alteração no código, deve-se validar o projeto executando:
+Após qualquer alteração no código, deve-se validar o projeto executando (conforme o escopo alterado):
 * `fvm flutter analyze` para assegurar que não há alertas ou erros na análise estática.
-* `fvm flutter test` (quando aplicável) para assegurar a integridade dos testes do projeto.
+* `fvm flutter test` para assegurar a integridade dos testes do aplicativo.
+* Em `backend/`: `npm.cmd test` e `node .\node_modules\typescript\bin\tsc --noEmit` quando houver mudanças no backend.
 
 ---
 
 ## 🔒 7. Regra Operacional Fundamental
 
-> **Antes de alterar código, analise o estado atual e proponha os arquivos que serão modificados. Não altere arquivos fora do escopo solicitado.**
+> **Antes de alterar código, analise o estado atual e proponha os arquivos que serão modificados (ciclo: Problema → investigação → opções → decisão → implementação → testes → validação). Não altere arquivos fora do escopo solicitado e nunca faça commits sem autorização expressa.**
