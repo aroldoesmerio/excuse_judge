@@ -58,6 +58,7 @@ A integração com um modelo de IA será adicionada em uma próxima etapa.
 * **Flutter Web**
 * **ValueNotifier**
 * **Clean Architecture**
+* **GetIt**
 * **Git**
 
 Tecnologias previstas para as próximas etapas:
@@ -79,10 +80,12 @@ O projeto utiliza uma organização orientada a features:
 ```text
 lib/
 ├── core/
+│   └── di/
 │
 ├── features/
 │   └── tribunal/
 │       ├── data/
+│       │   ├── datasources/
 │       │   └── repositories/
 │       │
 │       ├── domain/

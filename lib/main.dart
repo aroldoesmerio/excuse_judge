@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
+import 'core/di/injection_container.dart';
 import 'features/tribunal/presentation/pages/tribunal_page.dart';
+import 'features/tribunal/presentation/controllers/tribunal_controller.dart';
 
 void main() {
+  const backendUrl = String.fromEnvironment('BACKEND_URL');
+  configureDependencies(backendUrl: backendUrl);
+
   runApp(const ExcuseJudgeApp());
 }
 
 class ExcuseJudgeApp extends StatelessWidget {
-  const ExcuseJudgeApp({
-    super.key,
-  });
+  const ExcuseJudgeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -39,21 +42,14 @@ class ExcuseJudgeApp extends StatelessWidget {
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: const Color(0xFFFFFCF7),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
-            borderSide: const BorderSide(
-              color: Color(0xFFD8CDBD),
-            ),
+            borderSide: const BorderSide(color: Color(0xFFD8CDBD)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
-            borderSide: const BorderSide(
-              color: Color(0xFF5A3E2B),
-              width: 2,
-            ),
+            borderSide: const BorderSide(color: Color(0xFF5A3E2B), width: 2),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
@@ -69,10 +65,7 @@ class ExcuseJudgeApp extends StatelessWidget {
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
             foregroundColor: const Color(0xFF5A3E2B),
-            side: const BorderSide(
-              color: Color(0xFF5A3E2B),
-              width: 1.5,
-            ),
+            side: const BorderSide(color: Color(0xFF5A3E2B), width: 1.5),
             minimumSize: const Size.fromHeight(50),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -81,9 +74,7 @@ class ExcuseJudgeApp extends StatelessWidget {
         ),
         chipTheme: ChipThemeData(
           backgroundColor: const Color(0xFFFFFCF7),
-          side: const BorderSide(
-            color: Color(0xFFD8CDBD),
-          ),
+          side: const BorderSide(color: Color(0xFFD8CDBD)),
           labelStyle: const TextStyle(
             color: Color(0xFF5A3E2B),
             fontSize: 13,
@@ -95,7 +86,7 @@ class ExcuseJudgeApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const TribunalPage(),
+      home: TribunalPage(controller: getIt<TribunalController>()),
     );
   }
 }

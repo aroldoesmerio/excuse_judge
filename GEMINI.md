@@ -64,4 +64,4 @@ Após qualquer alteração no código, deve-se validar o projeto executando (con
 
 ## 🔒 7. Regra Operacional Fundamental
 
-> **Antes de alterar código, analise o estado atual e proponha os arquivos que serão modificados (ciclo: Problema → investigação → opções → decisão → implementação → testes → validação). Não altere arquivos fora do escopo solicitado e nunca faça commits sem autorização expressa.**
+> **Antes de alterar código, analise o estado atual e proponha os arquivos que serão modificados (ciclo: Problema → investigação → opções → decisão → implementação → testes → validação). Trabalhe sempre em branch dedicada por tarefa (nunca direto na `main`), não altere arquivos fora do escopo solicitado e nunca faça commits sem autorização expressa.**

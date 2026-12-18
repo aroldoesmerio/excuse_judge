@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositories/mock_verdict_repository.dart';
-import '../../domain/usecases/judge_excuse_usecase.dart';
 import '../controllers/tribunal_controller.dart';
 import '../widgets/excuse_input.dart';
 import '../widgets/tribunal_header.dart';
 import 'verdict_page.dart';
 
 class TribunalPage extends StatefulWidget {
-  const TribunalPage({
-    super.key,
-  });
+  final TribunalController controller;
+
+  const TribunalPage({super.key, required this.controller});
 
   @override
   State<TribunalPage> createState() => _TribunalPageState();
@@ -19,7 +17,7 @@ class TribunalPage extends StatefulWidget {
 class _TribunalPageState extends State<TribunalPage> {
   late final TextEditingController _accusationController;
   late final TextEditingController _excuseController;
-  late final TribunalController _tribunalController;
+  TribunalController get _tribunalController => widget.controller;
 
   @override
   void initState() {
@@ -27,16 +25,6 @@ class _TribunalPageState extends State<TribunalPage> {
 
     _accusationController = TextEditingController();
     _excuseController = TextEditingController();
-
-    final repository = MockVerdictRepository();
-
-    final useCase = JudgeExcuseUseCase(
-      repository: repository,
-    );
-
-    _tribunalController = TribunalController(
-      judgeExcuseUseCase: useCase,
-    );
   }
 
   @override
@@ -56,11 +44,7 @@ class _TribunalPageState extends State<TribunalPage> {
 
     if (verdict != null && mounted) {
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => VerdictPage(
-            verdict: verdict,
-          ),
-        ),
+        MaterialPageRoute<void>(builder: (_) => VerdictPage(verdict: verdict)),
       );
 
       if (mounted) {
@@ -78,9 +62,7 @@ class _TribunalPageState extends State<TribunalPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Tribunal das Desculpas'),
-      ),
+      appBar: AppBar(title: const Text('Tribunal das Desculpas')),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
@@ -94,11 +76,7 @@ class _TribunalPageState extends State<TribunalPage> {
                   padding: const EdgeInsets.all(24),
                   child: ValueListenableBuilder<bool>(
                     valueListenable: _tribunalController.isLoading,
-                    builder: (
-                      context,
-                      isLoading,
-                      _,
-                    ) {
+                    builder: (context, isLoading, _) {
                       return Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -113,13 +91,8 @@ class _TribunalPageState extends State<TribunalPage> {
                           ),
                           const SizedBox(height: 16),
                           ValueListenableBuilder<String?>(
-                            valueListenable:
-                                _tribunalController.errorMessage,
-                            builder: (
-                              context,
-                              errorMessage,
-                              _,
-                            ) {
+                            valueListenable: _tribunalController.errorMessage,
+                            builder: (context, errorMessage, _) {
                               if (errorMessage == null) {
                                 return const SizedBox.shrink();
                               }
@@ -128,9 +101,7 @@ class _TribunalPageState extends State<TribunalPage> {
                                 errorMessage,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .error,
+                                  color: Theme.of(context).colorScheme.error,
                                   fontWeight: FontWeight.w500,
                                 ),
                               );
